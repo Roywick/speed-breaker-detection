@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 465">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#071731"/><stop offset=".31" stop-color="#217099"/><stop offset=".48" stop-color="#ffa782"/><stop offset=".58" stop-color="#223956"/></linearGradient>
+<linearGradient id="road" x2="0" y2="1"><stop stop-color="#766979"/><stop offset=".38" stop-color="#273954"/><stop offset="1" stop-color="#0a1426"/></linearGradient>
+<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffe3a2"/><stop offset=".43" stop-color="#ffb943"/><stop offset="1" stop-color="#995022"/></linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" stroke="#8cfaff" opacity=".11" fill="none"/></pattern>
+<g id="lamp"><path d="M0 0V-180Q0-200 20-200H55" fill="none" stroke="#07172a" stroke-width="5"/><path d="M32-198H57" stroke="#ffeac5" stroke-width="5"/><circle cx="44" cy="-198" r="24" fill="#ffd694" opacity=".1"/></g>
+<g id="side"><path fill="#173450" d="M0 122L73 161 95 151 187 200 234 194 300 232H0"/><path fill="#0a2035" d="M0 173L64 185 70 170 82 195 121 188 141 205 188 202 300 234 0 302"/><use href="#lamp" transform="translate(98 255)"/><use href="#lamp" transform="translate(198 242) scale(.5)"/><use href="#lamp" transform="translate(249 235) scale(.25)"/><path d="M0 265L300 230 0 279" fill="#66809a"/><path d="M0 334L290 230 0 359" fill="#ffe5ae"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H600V465H0z"/><circle cx="337" cy="198" r="38" fill="#ffe4b9"/><path fill="url(#road)" d="M0 230H600V465H0z"/><use href="#side"/><use href="#side" transform="translate(600) scale(-1 1)"/>
+<path fill="#ddd6c9" d="M297 246H303L306 262H294ZM293 276H307L311 310H289ZM283 390H317L325 465H275Z"/>
+<path fill="#060e1d" d="M104 320H496L568 376H32Z"/><path fill="url(#gold)" d="M108 320H145L111 367H49ZM184 320H222L205 367H145ZM261 320H299V367H239ZM338 320H376L395 367H335ZM415 320H453L492 367H432ZM477 320H493L551 367H527Z"/>
+<path fill="url(#grid)" d="M0 0H600V465H0z"/>
+<g fill="none" stroke="#55ffe0"><path stroke-width="3" d="M24 326V302H52M548 302H576V326M24 364V388H52M548 388H576V364"/><path d="M24 345H576" opacity=".6"/></g>
+<text x="300" y="433" fill="#93f6e7" font-family="monospace" font-size="12" text-anchor="middle" letter-spacing="3">SPEED BREAKER · ILLUSTRATION</text>
+</svg>
