@@ -1,12 +1,14 @@
 import base64, io, logging, os, time, threading
 from contextlib import asynccontextmanager
-from fastapi import FastAPI, File, Form, UploadFile, HTTPException
+from fastapi import FastAPI, File, UploadFile, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from PIL import Image, ImageOps, ImageDraw, ImageFont
 from .engine import MODEL, load, prepare, decode, np
 
 LIMIT = 8 * 1024**2
+# Frozen validation choice. The client cannot override this operating point.
+DEFAULT_CONFIDENCE = 0.70
 slot = threading.BoundedSemaphore(1)
 
 
@@ -56,6 +58,9 @@ def model():
         input=[640, 640],
         classes=["Speed breaker"],
         runtime="ONNX Runtime CPU",
+        preprocessing="letterbox",
+        confidence_threshold=DEFAULT_CONFIDENCE,
+        nms_iou=0.70,
     )
 
 
@@ -79,7 +84,8 @@ def metrics():
 
 
 @app.post("/api/predict")
-def predict(file: UploadFile = File(...), confidence: float = Form(0.25, ge=0, le=1)):
+def predict(file: UploadFile = File(...)):
+    # Server policy only. Ignore legacy clients sending a confidence field.
     if not slot.acquire(False):
         raise HTTPException(429, "CPU busy. Try again shortly.")
     try:
@@ -108,7 +114,7 @@ def predict(file: UploadFile = File(...), confidence: float = Form(0.25, ge=0, l
         try:
             output = s.run(None, {"images": x})[0]
             elapsed = (time.perf_counter() - start) * 1000
-            det = decode(output, info, confidence)
+            det = decode(output, info, DEFAULT_CONFIDENCE)
         except Exception:
             logging.exception("E4 error")
             raise HTTPException(500, "Inference failed.")

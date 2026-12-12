@@ -52,10 +52,19 @@ def prepare(rgb):
 
 def decode(output, info, threshold):
     r, l, t, w, h = info
+    # E4 exports decoded pixel xywh and one sigmoid class probability.
+    # No objectness channel, second sigmoid, or embedded NMS.
+    if output.shape != (1, 5, 8400) or not 0 <= threshold <= 1:
+        raise ValueError("Unexpected E4 output or confidence threshold")
     rows = output[0].T
     if not np.isfinite(rows).all():
         raise ValueError("Invalid model output")
-    rows = rows[rows[:, 4] > threshold]
+    scores = rows[:, 4]
+    rows = rows[
+        (scores > threshold) & (scores <= 1) & (rows[:, 2] > 0) & (rows[:, 3] > 0)
+    ]
+    if not len(rows):
+        return []
     boxes = rows[:, :4].copy()
     boxes[:, :2] -= boxes[:, 2:] / 2
     keep = cv2.dnn.NMSBoxes(boxes.tolist(), rows[:, 4].tolist(), float(threshold), 0.7)
